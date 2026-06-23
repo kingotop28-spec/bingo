@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Ethiopian Multiplayer Bingo",
+  "description": "A real-time multiplayer Bingo game with virtual wallet systems and Chapa payment gateway integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

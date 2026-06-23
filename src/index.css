@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-neon-blue: #3b82f6;
+  --color-neon-green: #10b981;
+  --color-neon-gold: #fbbf24;
+  --color-gold-accent: #d97706;
+}
+
+body {
+  background-color: #0A0A0B;
+  color: #F8FAFC;
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Custom styling for stamp effects and grid indicators */
+.stamped-animation {
+  position: relative;
+  overflow: hidden;
+}
+
+.stamped-animation::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.4) 0%, rgba(59, 130, 246, 0) 70%);
+  animation: pulseStamp 0.3s ease-out forwards;
+}
+
+@keyframes pulseStamp {
+  0% { transform: scale(0.3); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Sophisticated Dark Card and Grid styling */
+.bingo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  padding: 20px;
+  background: rgba(30, 30, 35, 0.4);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bingo-cell {
+  aspect-ratio: 1/1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  background: #24242A;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.bingo-cell:hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: #2D2D35;
+}
+
+.bingo-cell.marked {
+  background: linear-gradient(135deg, #3B82F6, #1E40AF);
+  color: #ffffff;
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
+  border-color: #60A5FA;
+}
+
+.bingo-cell.free {
+  background: linear-gradient(135deg, #FBBF24, #D97706);
+  color: #000000;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.current-ball {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #10B981, #064E3B);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 850;
+  box-shadow: 0 0 30px rgba(16, 185, 129, 0.35);
+  border: 4px solid #059669;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-panel {
+  background: rgba(20, 20, 25, 0.6);
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  height: 100%;
+}
+
+.neon-gold {
+  color: #FBBF24;
+  text-shadow: 0 0 10px rgba(251, 191, 36, 0.25);
+}
+
+.neon-blue {
+  color: #3B82F6;
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.25);
+}
+
+.btn-chapa {
+  background: #1B3161;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s;
+}
+
+.btn-chapa:hover {
+  background: #244180;
+  transform: translateY(-0.5px);
+}
+
